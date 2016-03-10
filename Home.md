@@ -45,3 +45,5 @@ custom functions
 function arguments = {}
 ````
 - Develop a visualization layout to compare trees and patterns 
+
+- Implement parallel tree matching to scan large collections of tree (i.e., with multiprocessing)
