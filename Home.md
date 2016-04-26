@@ -2,6 +2,8 @@ Main objective
 ------------------
 - To develop an ETE module to search for custom tree patterns in large collections of trees. 
 
+Resources
+------------------
 - [Roadmap](Roadmap)
 - [Main code repository](https://github.com/etetoolkit/treematcher)
 
