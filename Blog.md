@@ -1,6 +1,6 @@
 ####April 22nd - April 28th: Week 1
 
-Read a paper on previous work related to regular-expression-like queries: PhyloPattern
+Read paper on previous work related to regular-expression-like queries: PhyloPattern
 
 Joined IRC on Gitter
 
