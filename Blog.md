@@ -14,6 +14,6 @@
 - Read two papers regarding another tree pattern search tool: Tree pattern matching suite, TPMS.
  - Their 2005 paper discusses basic algorithm (minus one key detail) 
  - Their 2009 paper discusses an improvement (query trees can now be collected by users, not just from within their own database) and gives examples. 
- - This tool and the PhyloPattern tool both know about each other but do not bother to compare their software to one another. PhloPattern simply says that TPMS is restricted to their own database (which is was at the time) and TPMS simply says that PhyloPattern 
+ - This tool and the PhyloPattern tool both know about each other but compare their software to one another. PhloPattern simply says that TPMS is restricted to their own database (which is was at the time) and TPMS simply says that PhyloPattern 
 - Searched forums for [relevant topics.](http://stackoverflow.com/questions/17129785/how-to-match-a-tree-against-a-large-set-of-patterns "Stack Overflow")
  
