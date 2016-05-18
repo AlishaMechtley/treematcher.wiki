@@ -15,4 +15,5 @@
  - Their 2009 paper discusses an improvement (query trees can now be collected by users, not just from within their own database) and gives examples. 
  - This tool and the PhyloPattern tool both know about each other but compare their software to one another. PhloPattern simply says that TPMS is restricted to their own database (which is was at the time) and TPMS simply says that PhyloPattern 
 - Searched forums for [relevant topics.](http://stackoverflow.com/questions/17129785/how-to-match-a-tree-against-a-large-set-of-patterns "Stack Overflow")
-- learned details of the languages of the two programs (PhyloPattern and TPMS) to look for commonalities and techniques for structuring queries.
+- learned details of the languages of the two programs [PhyloPattern](http://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-10-298 "Table 1") and [TPMS](https://github.com/tbigot/tpms/wiki/tpms_query "TPMS Query") to look for commonalities and techniques for structuring queries.
+
