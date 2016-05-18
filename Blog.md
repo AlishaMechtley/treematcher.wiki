@@ -1,8 +1,6 @@
-####April 22nd - April 28th: Week 1
+####April 22nd - May 5th: Weeks 1 & 2
 - Read paper on previous work related to regular-expression-like queries: PhyloPattern  
-- Joined IRC on Gitter  
-
-####April 29th - May 5th:  
+- Joined IRC on Gitter    
 - First meeting with Mentors on Skype  
 - Started reviewing ETE code
 - quantifiedcode:  
@@ -11,9 +9,10 @@
  - "Avoid accessing class members from outside": Skipped. Large task with low priority. All internal. Consider subclassing QDialog.  
  - "Avoid empty exception handlers". Fixed where it says "except Exception:" or simply "except:" to provide the specific range of possible exceptions. If it appears that no exceptions can be raised, then ignored (may want to remove exception handling because since all exceptions are already caught somewhere else). Skipped Exception passing (could provide printing/logging errors as is standard practice but there are reasons not to do it). (Looked through first page of 10 on quanitifedcode list).
 
-- Read two papers regarding another tree pattern search tool: Tree pattern matching suite, TPMS.
+####May 6th - May 19th: Weeks 3 & 4
+ - Read two papers regarding another tree pattern search tool: Tree pattern matching suite, TPMS.
  - Their 2005 paper discusses basic algorithm (minus one key detail) 
  - Their 2009 paper discusses an improvement (query trees can now be collected by users, not just from within their own database) and gives examples. 
  - This tool and the PhyloPattern tool both know about each other but compare their software to one another. PhloPattern simply says that TPMS is restricted to their own database (which is was at the time) and TPMS simply says that PhyloPattern 
 - Searched forums for [relevant topics.](http://stackoverflow.com/questions/17129785/how-to-match-a-tree-against-a-large-set-of-patterns "Stack Overflow")
- 
+- learned details of the languages of the two programs (PhyloPattern and TPMS) to look for commonalities and techniques for structuring queries.
