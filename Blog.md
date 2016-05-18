@@ -16,6 +16,6 @@
  - This tool and the PhyloPattern tool both know about each other but compare their software to one another. PhloPattern simply says that TPMS is restricted to their own database (which is was at the time) and TPMS simply says that PhyloPattern 
 - Searched forums for [relevant topics.](http://stackoverflow.com/questions/17129785/how-to-match-a-tree-against-a-large-set-of-patterns "Stack Overflow")
 - learned details of the languages of the two programs [PhyloPattern](http://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-10-298 "Table 1") and [TPMS](https://github.com/tbigot/tpms/wiki/tpms_query "TPMS Query") to look for a commonality in techniques for structuring queries.
-- The language should provide an abstraction of the work that needs to be done toward query evaluation, and provide clues for doing this work while making as few passes over the input data as possible. 
+ - The language should provide an abstraction of the work that needs to be done toward query evaluation, and provide clues for doing this work while making as few passes over the input data as possible. 
  - It should not be assumed that the user knows python or newick syntax and that the user is not necessarily a biologist or a programmer (could be a little of both). 
 
