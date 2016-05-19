@@ -39,7 +39,7 @@ YAML
 
 - (length(@.name) < 3 or @.name == "pasa") and @.dist >= 0.5
     - len(@.children) > 2
-    - @.name in ("hello", "bye") # may needs quoting since comma is special char
+    - @.name in ("hello", "bye") # may need quoting since comma is special char
 
    Another way to represent the above set of constraints, where we use the key: value syntax to define constraints (the values) on individual node attributes (the keys). I'm using 'this' as a shorthand for the given attribute you should be able to convince yourself that this syntax (compared to the  above) does not allow you to constrain one attribute OR another (only AND) i.e. if we replace 'and' with 'or' in the first constraint above: (length(@.name) < 3 or @.name == "pasa") or @.dist >= 0.5 there's no way to represent that in the syntax below. these constraints are on the root node.
 
