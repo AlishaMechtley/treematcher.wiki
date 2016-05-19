@@ -26,11 +26,11 @@ YAML
 
 - Mammals:  
  - Apes:  
-   - dist: 0.5   
- - Human:  
-   - dist: 0.1  
- - Chimp:  
-   - dist: 0.1 
+     - dist: 0.5   
+     - Human:  
+       - dist: 0.1  
+     - Chimp:  
+       - dist: 0.1 
  - Raccoon:  
    - dist: 0.6  
 
@@ -43,12 +43,12 @@ YAML
 
    Another way to represent the above set of constraints, where we use the key: value syntax to define constraints (the values) on individual node attributes (the keys). I'm using 'this' as a shorthand for the given attribute you should be able to convince yourself that this syntax (compared to the  above) does not allow you to constrain one attribute OR another (only AND) i.e. if we replace 'and' with 'or' in the first constraint above: (length(@.name) < 3 or @.name == "pasa") or @.dist >= 0.5 there's no way to represent that in the syntax below. these constraints are on the root node.
 
-name: length(this) < 3 or this == "pasa"
-dist: this >= 0.5
-child1:
-    children: len(this) > 2
-child2:
-    name: this in ("hello", "bye")
+- name: length(this) < 3 or this == "pasa"
+ - dist: this >= 0.5
+ - child1:
+    - children: len(this) > 2
+ - child2:
+    - name: this in ("hello", "bye")
 
 
 
