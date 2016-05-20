@@ -54,29 +54,29 @@ YAML
 
 If using Pyyaml, this is relevant: http://pyyaml.org/wiki/PyYAMLDocumentation#YAMLsyntax
 Here's two examples of how you might define constraints on a tree using YAML. YAML normally consists of key : value pairs separated by a colon. You can have more complex nested structures where each level has a name, followed by a colon, and an indented list of sub-attributes, which might themselves have nested structure. Dashes before elements indicate they're an (ordered) list. Here's an example of how a general phylo tree might look. Note that dist is an attribute on the node above it. Don't pay attention to the bullets, it is the indents that are important.
-
+```
 Mammals:
-   Apes:
-      - dist: 0.5
-      - Human:
-         - dist: 0.1
-      - Chimp:
-         - dist: 0.1
-      - Raccoon:
-         - dist: 0.6
-Normally each element needs a name (left side of the colon). We can get around that by using nested lists. Lists are just ordered lists of values (without names).
-
+  Apes:
+    dist: 0.5
+   Human:
+     dist: 0.1
+   Chimp:
+     dist: 0.1
+   Raccoon:
+     dist: 0.6
+```
+   Normally each element needs a name (left side of the colon). We can get around that by using nested lists. Lists are just ordered lists of values (without names).
+```
 (length(@.name) < 3 or @.name == "pasa") and @.dist >= 0.5
-
-len(@.children) > 2
-@.name in ("hello", "bye") # may need quoting since comma is special char
+   len(@.children) > 2
+   @.name in ("hello", "bye") # may need quoting since comma is special char
+```
 Another way to represent the above set of constraints, where we use the key: value syntax to define constraints (the values) on individual node attributes (the keys). I'm using 'this' as a shorthand for the given attribute you should be able to convince yourself that this syntax (compared to the above) does not allow you to constrain one attribute OR another (only AND) i.e. if we replace 'and' with 'or' in the first constraint above: (length(@.name) < 3 or @.name == "pasa") or @.dist >= 0.5 there's no way to represent that in the syntax below. these constraints are on the root node.
-
+```
 name: length(this) < 3 or this == "pasa"
-
-dist: this >= 0.5
-child1:
-children: len(this) > 2
-child2:
-name: this in ("hello", "bye")
-
+   dist: this >= 0.5
+   child1:
+      children: len(this) > 2
+   child2:
+      name: this in ("hello", "bye")
+```
