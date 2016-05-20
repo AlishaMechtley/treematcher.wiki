@@ -32,7 +32,7 @@
    Uses a (Parameters/Subtree Constraints/Leaf Constraints) format. It is easy to read but is very literal (lacks ways of collapsing nodes; it is not possible to specify fuzzy patterns in which some species are optional for the search.). Finding families containing a large number of species and exactly matching this pattern is difficult in TPMS.  
    ``` (//A,(!//B,!//C)) ```
 
-#Notes:
+###Notes:
    In each of the examples above, Newick trees can not be used directly in queries. To be fair, it would be possible to manipulate Newick trees to become TPMS queries, so such searches are still feasible but require preprocessing. The current prototype implementation of treematcher uses a python-like syntax based on newick structure, which allows for trees to be searched directly. 
 
    Suggested syntax for the same query above using ETE treematcher:  
