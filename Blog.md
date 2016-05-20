@@ -51,4 +51,27 @@ YAML
     - name: this in ("hello", "bye")
 
 
+PYHTON-LIKE SYNTAX
 
+This week I focused on the regular-expression-like syntax. I spent some time learning the details of how to write queries for TPMS vs PhyloPattern, making comparison and focusing on the advantages of each language.
+
+Example: search for a subtree with three nodes A, B, C and where B and C are siblings and A is attached to the parent node.
+
+PhyloPattern Query:  @[[Species(‘ A)’,[[Species(‘B’),Species(‘C’)],[]]],[]] 
+Tags (which may be empty brackets) are required for every group of nodes. As a result, the syntax contains several layers of brackets making it difficult to read. There are also several grammar rules to learn (at least 14 grammars and 4 symbols). 
+
+
+TPMS: Uses a (Parameters/Subtree Constraints/Leaf Constraints) format. It is easy to read but is very literal (lacks ways of collapsing nodes; it is not possible to specify fuzzy patterns in which some species are optional for the search.). Finding families containing a large number of species and exactly matching this pattern is difficult in TPMS.
+(//A,(!//B,!//C),)
+
+Notes:
+Newick trees can not be used directly in queries.  In neither case can you give a list of newick trees directly as a queries (though, to be fair, it would be much easier to manipulate newick trees to become TPMS queries than PhyloPattern, so such searches are still feasible in at least one of the programs). The current prototype implementation of treematcher uses a python-like syntax based on newick structure, which allows for trees to be searched directly. Suggested syntax for the same query above using ETE treematcher:  (A,(B,C))
+PhyloPattern is built on the prolog language which enables many options for creating complex queries whereas TPMS is built from the need to perform specific types of queries on gene sets. TPMS is easy to read but is limited in the types of questions you can ask. In our program, the syntax is based both on enabling easy querying of common biological questions(through predefined and user-built functions) AND a python-based syntax that allows for complex queries. THis will allow the program to be both flexible and easy-to-read. 
+
+Examples of questions we would like to ask and possible functions to build: 
+Is there evidence of domain shuffling? 
+Have there been gene loss events?
+find sets of orthologs in a specific taxon using a pattern corresponding to the subtree of a species tree containing the given taxon. If a gene tree contains exactly this pattern, then the most parsimonious hypothesis is that the matching sequences are orthologous. (according to TPMS paper).
+The issue of whether all animals with a specifc characteristic form a single clade. Example: all animals that moult an exoskeleton (such as the coelomate arthropods and the pseudocoelomate nematodes) form a distinct clade,
+
+My goal this week is to come to begin forming ways to ask those queries using either the python-like syntax or predefined python functions.
