@@ -26,8 +26,8 @@
    
    Tags (which may be empty brackets) are required for every group of nodes. As a result, the syntax contains several layers of brackets making it difficult to read. There are also several grammar rules to learn (at least 14 grammars and 4 symbols).   
    ``` @[[Species(‘ A)’,[[Species(‘B’),Species(‘C’)],[]]],[]] ```
+   
    TPMS query: 
-
    Uses a (Parameters/Subtree Constraints/Leaf Constraints) format. It is easy to read but is very literal (lacks ways of collapsing nodes; it is not possible to specify fuzzy patterns in which some species are optional for the search.). Finding families containing a large number of species and exactly matching this pattern is difficult in TPMS.  
    ``` (//A,(!//B,!//C)) ```
 
