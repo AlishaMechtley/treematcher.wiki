@@ -33,8 +33,14 @@
    ``` (//A,(!//B,!//C)) ```
 
 #Notes:
-   Newick trees can not be used directly in queries.  In neither case can you give a list of newick trees directly as a queries (though, to be fair, it would be much easier to manipulate newick trees to become TPMS queries than PhyloPattern, so such searches are still feasible in at least one of the programs). The current prototype implementation of treematcher uses a python-like syntax based on newick structure, which allows for trees to be searched directly. Suggested syntax for the same query above using ETE treematcher:  (A,(B,C))
-PhyloPattern is built on the prolog language which enables many options for creating complex queries whereas TPMS is built from the need to perform specific types of queries on gene sets. TPMS is easy to read but is limited in the types of questions you can ask. In our program, the syntax is based both on enabling easy querying of common biological questions(through predefined and user-built functions) AND a python-based syntax that allows for complex queries. THis will allow the program to be both flexible and easy-to-read. 
+   In each of the examples above, Newick trees can not be used directly in queries. To be fair, it would be possible to manipulate Newick trees to become TPMS queries, so such searches are still feasible but require preprocessing. The current prototype implementation of treematcher uses a python-like syntax based on newick structure, which allows for trees to be searched directly. 
+
+   Suggested syntax for the same query above using ETE treematcher:  
+   ```(A,(B,C))```  
+
+
+   PhyloPattern is built on the prolog language which enables many options for creating complex queries whereas TPMS is built from the need to perform specific types of queries on gene sets. TPMS is easy to read but is limited in the types of questions you can ask. In our program, the syntax is based both on enabling easy querying of common biological questions(through predefined and user-built functions) AND a python-based syntax that allows for complex queries. THis will allow the program to be both flexible and easy-to-read.   
+
 
    Examples of questions we would like to ask and possible functions to build: 
    - Is there evidence of domain shuffling? 
@@ -42,4 +48,4 @@ PhyloPattern is built on the prolog language which enables many options for crea
    - find sets of orthologs in a specific taxon using a pattern corresponding to the subtree of a species tree containing   the given taxon. If a gene tree contains exactly this pattern, then the most parsimonious hypothesis is that the matching sequences are orthologous. (according to TPMS paper). 
    - The issue of whether all animals with a specific characteristic form a single clade. Example: all animals that moult an exoskeleton (such as the coelomate arthropods and the pseudocoelomate nematodes) form a distinct clade.
 
-My goal this week is to come to begin forming ways to ask those queries using either the python-like syntax or predefined python functions.
+   My goal this week is to come to begin forming ways to ask those queries using either the python-like syntax or predefined python functions.
