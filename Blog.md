@@ -28,6 +28,7 @@
    ``` @[[Species(‘ A)’,[[Species(‘B’),Species(‘C’)],[]]],[]] ```
    
    TPMS query: 
+
    Uses a (Parameters/Subtree Constraints/Leaf Constraints) format. It is easy to read but is very literal (lacks ways of collapsing nodes; it is not possible to specify fuzzy patterns in which some species are optional for the search.). Finding families containing a large number of species and exactly matching this pattern is difficult in TPMS.  
    ``` (//A,(!//B,!//C)) ```
 
