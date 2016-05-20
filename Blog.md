@@ -56,15 +56,14 @@ If using Pyyaml, this is relevant: http://pyyaml.org/wiki/PyYAMLDocumentation#YA
 Here's two examples of how you might define constraints on a tree using YAML. YAML normally consists of key : value pairs separated by a colon. You can have more complex nested structures where each level has a name, followed by a colon, and an indented list of sub-attributes, which might themselves have nested structure. Dashes before elements indicate they're an (ordered) list. Here's an example of how a general phylo tree might look. Note that dist is an attribute on the node above it. Don't pay attention to the bullets, it is the indents that are important.
 
 Mammals:
-
-Apes:
-dist: 0.5
-Human:
-dist: 0.1
-Chimp:
-dist: 0.1
-Raccoon:
-dist: 0.6
+   Apes:
+      - dist: 0.5
+      - Human:
+         - dist: 0.1
+      - Chimp:
+         - dist: 0.1
+      - Raccoon:
+         - dist: 0.6
 Normally each element needs a name (left side of the colon). We can get around that by using nested lists. Lists are just ordered lists of values (without names).
 
 (length(@.name) < 3 or @.name == "pasa") and @.dist >= 0.5
