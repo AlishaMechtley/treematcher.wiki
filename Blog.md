@@ -11,67 +11,32 @@
 
 ####May 6th - May 19th: Weeks 3 & 4
  - Read two papers regarding another tree pattern search tool: Tree pattern matching suite, TPMS.
- - Their 2005 paper discusses basic algorithm (minus one key detail) 
- - Their 2009 paper discusses an improvement (query trees can now be collected by users, not just from within their own database) and gives examples. 
+ - Their 2005 paper discusses basic algorithm (minus one key detail). Their 2009 paper discusses an improvement (query trees can now be collected by users, not just from within their own database) and gives examples. 
  - This tool and the PhyloPattern tool both know about each other but compare their software to one another. PhloPattern simply says that TPMS is restricted to their own database (which is was at the time) and TPMS simply says that PhyloPattern 
 - Searched [forums](http://stackoverflow.com/questions/17129785/how-to-match-a-tree-against-a-large-set-of-patterns "Stack Overflow") and [conference proceedings](http://wwwmayr.in.tum.de/konferenzen/Jass03/presentations/schwartz.pdf "Tree Pattern Matching") for relevant topics.
 - learned details of the languages of the two programs [PhyloPattern](http://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-10-298 "Table 1") and [TPMS](https://github.com/tbigot/tpms/wiki/tpms_query "TPMS Query") to look for a commonality in techniques for structuring queries.
- - The language should provide an abstraction of the work that needs to be done toward query evaluation, and provide clues for doing this work while making as few passes over the input data as possible. 
-  - It should not be assumed that the user knows python or newick syntax and that the user is not necessarily a biologist or a programmer (could be a little of both). 
 
-YAML
+#Regular-expression-like Syntax
 
-   If using Pyyaml, this is relevant: http://pyyaml.org/wiki/PyYAMLDocumentation#YAMLsyntax  
-   Here's two examples of how you might define constraints on a tree using YAML.    YAML normally consists of key : value pairs separated by a colon.  You can have more complex nested structures where each level has a name, followed by a colon, and an indented list of sub-attributes, which might themselves have nested structure.  Dashes before elements indicate they're an (ordered) list. Here's an example of how a general phylo tree might look.  Note that dist is an attribute on the node above it.  Don't pay attention to the bullets, it is the indents that are important.
+   I focused on the regular-expression-like syntax used in each program, learning the details of how to write queries for TPMS vs PhyloPattern, making comparisons and focusing on the advantages of each language.  
 
-- Mammals:  
- - Apes:  
-     - dist: 0.5   
-     - Human:  
-       - dist: 0.1  
-     - Chimp:  
-       - dist: 0.1 
- - Raccoon:  
-   - dist: 0.6  
+   Example: search for a subtree with three nodes A, B, C and where B and C are siblings and A is attached to the parent node.  
+
+   PhyloPattern Query:  @[[Species(‘ A)’,[[Species(‘B’),Species(‘C’)],[]]],[]] 
+   Tags (which may be empty brackets) are required for every group of nodes. As a result, the syntax contains several layers of brackets making it difficult to read. There are also several grammar rules to learn (at least 14 grammars and 4 symbols).   
+
+   TPMS query: (//A,(!//B,!//C),)  
+   Uses a (Parameters/Subtree Constraints/Leaf Constraints) format. It is easy to read but is very literal (lacks ways of collapsing nodes; it is not possible to specify fuzzy patterns in which some species are optional for the search.). Finding families containing a large number of species and exactly matching this pattern is difficult in TPMS.  
 
 
-   Normally each element needs a name (left side of the colon).  We can get around that by using nested lists. Lists are just ordered lists of values (without names).  
-
-- (length(@.name) < 3 or @.name == "pasa") and @.dist >= 0.5
-    - len(@.children) > 2
-    - @.name in ("hello", "bye") # may need quoting since comma is special char
-
-   Another way to represent the above set of constraints, where we use the key: value syntax to define constraints (the values) on individual node attributes (the keys). I'm using 'this' as a shorthand for the given attribute you should be able to convince yourself that this syntax (compared to the  above) does not allow you to constrain one attribute OR another (only AND) i.e. if we replace 'and' with 'or' in the first constraint above: (length(@.name) < 3 or @.name == "pasa") or @.dist >= 0.5 there's no way to represent that in the syntax below. these constraints are on the root node.
-
-- name: length(this) < 3 or this == "pasa"
- - dist: this >= 0.5
- - child1:
-    - children: len(this) > 2
- - child2:
-    - name: this in ("hello", "bye")
-
-
-PYHTON-LIKE SYNTAX
-
-This week I focused on the regular-expression-like syntax. I spent some time learning the details of how to write queries for TPMS vs PhyloPattern, making comparison and focusing on the advantages of each language.
-
-Example: search for a subtree with three nodes A, B, C and where B and C are siblings and A is attached to the parent node.
-
-PhyloPattern Query:  @[[Species(‘ A)’,[[Species(‘B’),Species(‘C’)],[]]],[]] 
-Tags (which may be empty brackets) are required for every group of nodes. As a result, the syntax contains several layers of brackets making it difficult to read. There are also several grammar rules to learn (at least 14 grammars and 4 symbols). 
-
-
-TPMS: Uses a (Parameters/Subtree Constraints/Leaf Constraints) format. It is easy to read but is very literal (lacks ways of collapsing nodes; it is not possible to specify fuzzy patterns in which some species are optional for the search.). Finding families containing a large number of species and exactly matching this pattern is difficult in TPMS.
-(//A,(!//B,!//C),)
-
-Notes:
-Newick trees can not be used directly in queries.  In neither case can you give a list of newick trees directly as a queries (though, to be fair, it would be much easier to manipulate newick trees to become TPMS queries than PhyloPattern, so such searches are still feasible in at least one of the programs). The current prototype implementation of treematcher uses a python-like syntax based on newick structure, which allows for trees to be searched directly. Suggested syntax for the same query above using ETE treematcher:  (A,(B,C))
+#Notes:
+   Newick trees can not be used directly in queries.  In neither case can you give a list of newick trees directly as a queries (though, to be fair, it would be much easier to manipulate newick trees to become TPMS queries than PhyloPattern, so such searches are still feasible in at least one of the programs). The current prototype implementation of treematcher uses a python-like syntax based on newick structure, which allows for trees to be searched directly. Suggested syntax for the same query above using ETE treematcher:  (A,(B,C))
 PhyloPattern is built on the prolog language which enables many options for creating complex queries whereas TPMS is built from the need to perform specific types of queries on gene sets. TPMS is easy to read but is limited in the types of questions you can ask. In our program, the syntax is based both on enabling easy querying of common biological questions(through predefined and user-built functions) AND a python-based syntax that allows for complex queries. THis will allow the program to be both flexible and easy-to-read. 
 
-Examples of questions we would like to ask and possible functions to build: 
-Is there evidence of domain shuffling? 
-Have there been gene loss events?
-find sets of orthologs in a specific taxon using a pattern corresponding to the subtree of a species tree containing the given taxon. If a gene tree contains exactly this pattern, then the most parsimonious hypothesis is that the matching sequences are orthologous. (according to TPMS paper).
-The issue of whether all animals with a specifc characteristic form a single clade. Example: all animals that moult an exoskeleton (such as the coelomate arthropods and the pseudocoelomate nematodes) form a distinct clade,
+   Examples of questions we would like to ask and possible functions to build: 
+   - Is there evidence of domain shuffling? 
+   - Have there been gene loss events?
+   - find sets of orthologs in a specific taxon using a pattern corresponding to the subtree of a species tree containing   the given taxon. If a gene tree contains exactly this pattern, then the most parsimonious hypothesis is that the matching sequences are orthologous. (according to TPMS paper). 
+   - The issue of whether all animals with a specific characteristic form a single clade. Example: all animals that moult an exoskeleton (such as the coelomate arthropods and the pseudocoelomate nematodes) form a distinct clade.
 
 My goal this week is to come to begin forming ways to ask those queries using either the python-like syntax or predefined python functions.
