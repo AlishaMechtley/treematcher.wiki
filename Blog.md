@@ -45,7 +45,7 @@
    Examples of questions we would like to ask and possible functions to build: 
    - Is there evidence of domain shuffling? 
    - Have there been gene loss events?
-   - find sets of orthologs in a specific taxon using a pattern corresponding to the subtree of a species tree containing   the given taxon. If a gene tree contains exactly this pattern, then the most parsimonious hypothesis is that the matching sequences are orthologous. (according to TPMS paper). 
+   - find sets of orthologs in a specific taxon using a pattern corresponding to the subtree of a species tree containing   the given taxon. If a gene tree contains exactly this pattern, then the most parsimonious hypothesis is that the matching sequences are orthologous. (according to TPMS paper).
    - The issue of whether all animals with a specific characteristic form a single clade. Example in TPMS paper: all animals that moult an exoskeleton (such as the coelomate arthropods and the pseudocoelomate nematodes) form a distinct clade.
 
    My goal this week is to begin forming ways to ask those queries using either the python-like syntax or predefined python functions.
