@@ -36,7 +36,7 @@
    In each of the examples above, Newick trees can not be used directly in queries. To be fair, it would be possible to manipulate Newick trees to become TPMS queries, so such searches are still feasible but require preprocessing. The current prototype implementation of treematcher uses a python-like syntax based on newick structure, which allows for trees to be searched directly. 
 
    Suggested syntax for the same query above using ETE treematcher:  
-   ```(A,(B,C))```  
+   ``` (A,(B,C)) ```  
 
 
    PhyloPattern is built on the prolog language which enables many options for creating complex queries whereas TPMS is built from the need to perform specific types of queries on gene sets. TPMS is easy to read but is limited in the types of questions you can ask. In our program, the syntax is based both on enabling easy querying of common biological questions(through predefined and user-built functions) AND a python-based syntax that allows for complex queries. THis will allow the program to be both flexible and easy-to-read.   
