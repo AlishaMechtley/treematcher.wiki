@@ -20,7 +20,7 @@
 
    I focused on the regular-expression-like syntax used in each program, learning the details of how to write queries for TPMS vs PhyloPattern, making comparisons and focusing on the advantages of each language.  
 
-   Example: search for a subtree with three nodes A, B, C and where B and C are siblings and A is attached to the parent node.  
+   *Example: search for a subtree with three nodes A, B, C and where B and C are siblings and A is attached to the parent node.*  
 
    PhyloPattern Query:  
    
