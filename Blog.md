@@ -16,13 +16,13 @@
 - Searched [forums](http://stackoverflow.com/questions/17129785/how-to-match-a-tree-against-a-large-set-of-patterns "Stack Overflow") and [conference proceedings](http://wwwmayr.in.tum.de/konferenzen/Jass03/presentations/schwartz.pdf "Tree Pattern Matching") for relevant topics.
 - learned details of the languages of the two programs [PhyloPattern](http://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-10-298 "Table 1") and [TPMS](https://github.com/tbigot/tpms/wiki/tpms_query "TPMS Query") to look for a commonality in techniques for structuring queries.
 
-#Regular-expression-like Syntax
+###Regular-expression-like Syntax
 
    I focused on the regular-expression-like syntax used in each program, learning the details of how to write queries for TPMS vs PhyloPattern, making comparisons and focusing on the advantages of each language.  
 
    Example: search for a subtree with three nodes A, B, C and where B and C are siblings and A is attached to the parent node.  
 
-   PhyloPattern Query:  @[[Species(‘ A)’,[[Species(‘B’),Species(‘C’)],[]]],[]] 
+   PhyloPattern Query:  ``` @[[Species(‘ A)’,[[Species(‘B’),Species(‘C’)],[]]],[]] ```
    Tags (which may be empty brackets) are required for every group of nodes. As a result, the syntax contains several layers of brackets making it difficult to read. There are also several grammar rules to learn (at least 14 grammars and 4 symbols).   
 
    TPMS query: (//A,(!//B,!//C),)  
