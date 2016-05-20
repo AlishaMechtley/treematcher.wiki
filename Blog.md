@@ -22,12 +22,14 @@
 
    Example: search for a subtree with three nodes A, B, C and where B and C are siblings and A is attached to the parent node.  
 
-   PhyloPattern Query:  ``` @[[Species(‘ A)’,[[Species(‘B’),Species(‘C’)],[]]],[]] ```
+   PhyloPattern Query:  
+   
    Tags (which may be empty brackets) are required for every group of nodes. As a result, the syntax contains several layers of brackets making it difficult to read. There are also several grammar rules to learn (at least 14 grammars and 4 symbols).   
+   ``` @[[Species(‘ A)’,[[Species(‘B’),Species(‘C’)],[]]],[]] ```
+   TPMS query: 
 
-   TPMS query: (//A,(!//B,!//C),)  
    Uses a (Parameters/Subtree Constraints/Leaf Constraints) format. It is easy to read but is very literal (lacks ways of collapsing nodes; it is not possible to specify fuzzy patterns in which some species are optional for the search.). Finding families containing a large number of species and exactly matching this pattern is difficult in TPMS.  
-
+   ``` (//A,(!//B,!//C)) ```
 
 #Notes:
    Newick trees can not be used directly in queries.  In neither case can you give a list of newick trees directly as a queries (though, to be fair, it would be much easier to manipulate newick trees to become TPMS queries than PhyloPattern, so such searches are still feasible in at least one of the programs). The current prototype implementation of treematcher uses a python-like syntax based on newick structure, which allows for trees to be searched directly. Suggested syntax for the same query above using ETE treematcher:  (A,(B,C))
