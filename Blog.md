@@ -80,3 +80,41 @@ name: length(this) < 3 or this == "pasa"
    child2:
       name: this in ("hello", "bye")
 ```
+Week 3, May 23-28 (project starts)
+
+
+
+####May 20th - June 4th: Weeks 4 & 5
+Progress
+The first week I focused on seeing what the program can currently do and extending those capabilities. The second week I stated adding attributes and an annotation function. 
+
+## Permute the target rather than the pattern (handles unspecified sibling nodes)
+
+Example:
+    tree1 = Tree("((kk,(1,2,3)bye)y:1, NODE);", format=1) 
+    tree2 = Tree("(((1,2,3)bye)y:1, NODE);", format=1)
+    tree3 = Tree("(((1,2,3)bye,kk)y:1, NODE);", format=1)
+
+
+The following pattern places 3 constraints on a node
+a name less than 3 characters long 
+a distance value greater than or equal to 0.5.
+one child has more than two children of it’s own
+
+pattern_1 = """
+    (len{@.children} > 2 and @.name in {"hello"|"bye"}){length{@.name} < 3} and @.dist >= 0.5;
+    """
+
+Although all three trees technically satisfy the condition, only the second tree returned True. This is because the query specifies a single child node. I don’t actually care if there is a sibling to node “bye” or not. In order to return True for the other two trees, you had to change the query to something like the following, where an additional child node is specified to exist.
+
+pattern_2 = """
+    (True, len{@.children} > 2 and @.name in {"hello"|"bye"}){length{@.name} < 3} and @.dist >= 0.5;
+    """
+Changing line 40 of the code, to allow the target tree to be larger than the pattern tree, did not correct the problem entirely.
+if len(node.children) >= len(self.children):
+ 
+The first tree still returns False. This is because the code specified that all permutations of the pattern be compared to the target. If there is only one child in the pattern, there is only one permutation and it tries to place the child constraint on the left child of the target. By permuting the target node instead of the constraint node, the problem is averted. All three trees now return true.
+
+Note that if you want to force “bye” to have a sibling, you can still use the second pattern.
+
+
