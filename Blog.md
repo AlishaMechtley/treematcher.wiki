@@ -91,15 +91,15 @@ The first week I focused on seeing what the program can currently do and extendi
 ## Permute the target rather than the pattern (handles unspecified sibling nodes)
 
 Example:
-    tree1 = Tree("((kk,(1,2,3)bye)y:1, NODE);", format=1) 
-    tree2 = Tree("(((1,2,3)bye)y:1, NODE);", format=1)
-    tree3 = Tree("(((1,2,3)bye,kk)y:1, NODE);", format=1)
+- tree1 = Tree("((kk,(1,2,3)bye)y:1, NODE);", format=1) 
+- tree2 = Tree("(((1,2,3)bye)y:1, NODE);", format=1)
+- tree3 = Tree("(((1,2,3)bye,kk)y:1, NODE);", format=1)
 
 
 The following pattern places 3 constraints on a node
-a name less than 3 characters long 
-a distance value greater than or equal to 0.5.
-one child has more than two children of it’s own
+- a name less than 3 characters long 
+- a distance value greater than or equal to 0.5.
+- one child has more than two children of it’s own
 
 pattern_1 = """
     (len{@.children} > 2 and @.name in {"hello"|"bye"}){length{@.name} < 3} and @.dist >= 0.5;
