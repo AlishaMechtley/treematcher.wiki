@@ -84,7 +84,7 @@ Week 3, May 23-28 (project starts)
 
 
 
-####May 20th - June 4th: Weeks 4 & 5
+####May 20th - June 4th: Weeks 5 & 6
 Progress
 The first week I focused on seeing what the program can currently do and extending those capabilities. The second week I stated adding attributes and an annotation function. 
 
@@ -117,4 +117,58 @@ The first tree still returns False. This is because the code specified that all 
 
 Note that if you want to force “bye” to have a sibling, you can still use the second pattern.
 
+It was decided that we will focus on Newick format and we will add a YAML parser once the Newick implementation is complete.
+
+####June 5th - June 15th: Weeks 6 & 7
+
+-Switched to branch of ETE using node names. 
+
+-Submitted a pull request to that branch to remove the quotes. (It currently includes the quotes in the node name which I’m 99% sure is never the behavior we want.)
+
+-Added a function to parse constraints. 
+
+-Created list of tuples to replace keywords with python code. 
+The parser currently replaces inner strings (e.g., node names) containing syntax keywords. This is handled in the quoted_node_names parser by creating temporary variable during the replace operation, I will do the same. Something to consider: you may not want to allow custom functions on an API (could send malicious Python code).
+
+-Worked on syntax
+
+Constraints like ' "human" in @.children ' work if I include @.children in the syntax and replace it with [node.name for node in __target.children]. This will allow more consistent behavior, which is what you’d expect in a query language. Whether you are searching in @.children, @.species, @.leaves, or @.descendants it will all behave in the same way. This will only possibly become an issue when people try to write their own custom functions and don’t see the normal behavior. 
+How to handle the word "is". The " is " was replaced with "==" in the following examples. Although it intuitively seems that it should be used this way,  it's not it may not behave properly if someone tries to use it as a Python “is” statement. Users may use "is" intuitively in other places  (e.g., comparison statements like "is greater than", "is less than") and I have accounted for those few instances but we may decide to ignore "is" all together. 
+For every @.something I am including in the syntax, I include a version without @ by capitalizing the first letter of Something and using the full word if it is abbreviated (e.g., @.dist is Distance). I am checking ete3 variables and methods for conflicts and so far there have not been any. I can use regular expressions to resolve any conflicts as they arise. I also included a few common symbols in word form to make the queries more readable. The following two queries currently produce the same results. We can make this second style optional if it becomes too complicated. 
+
+Examples
+The following two patterns are equivalent and are parsed correctly by treematcher.
+
+pattern1 = """
+
+    ( '  @.dist >= 0.5 ' , ' @.species in ("sapiens","pygmaeus")  ' )
+
+    ' "Pan_troglodytes_1" in @.leaves or "Homo_sapiens_1" in @.children '
+
+    ;
+    """
+
+pattern2 = """
+
+    ( '  Distance greater than or equal to 0.5 ' , ' Species is "sapiens" or Species is "pygmaeus" ')
+
+    ' "Pan_troglodytes_1" in Leaves or "Homo_sapiens_1" in Children '
+    ;
+    """
+
+## Highlights of Progress for evaluations:
+
+It was decided that we will not focus on the optional syntax at this time and instead focus on testing and functionality. I added several unittests and will begin implementing command line capabilities and optimization using a matrix . 
+
+Results show that when 26, lineage patterns take an average of 11 seconds to per 1,000 trees on a 3GHz Intel I7 with 32GB of RAM and a SATA 3 Solid State Drive running Ubuntu Linux. This same test took approximately 50 seconds on my MacBook Pro (13-inch, Mid 2010) with 2.4 GHz Intel Core 2 Duo processor and 4 GB RAM and 5400 RPM Hard disk.
+
+
+
+
+
+
+####June 15th - June 23rd
+Previous engagement. Gone for evolution Conference (driving and attending)
+
+####June 5th - June 15th: Week 9
 
