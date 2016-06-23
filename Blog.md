@@ -121,13 +121,13 @@ It was decided that we will focus on Newick format and we will add a YAML parser
 
 ####June 5th - June 15th: Weeks 6 & 7
 
--Switched to branch of ETE using node names. 
+- Switched to branch of ETE using node names. 
 
--Submitted a pull request to that branch to remove the quotes. (It currently includes the quotes in the node name which I’m 99% sure is never the behavior we want.)
+- Submitted a pull request to that branch to remove the quotes. (It currently includes the quotes in the node name which I’m 99% sure is never the behavior we want.)
 
 -Added a function to parse constraints. 
 
--Created list of tuples to replace keywords with python code. 
+- Created list of tuples to replace keywords with python code. 
 The parser currently replaces inner strings (e.g., node names) containing syntax keywords. This is handled in the quoted_node_names parser by creating temporary variable during the replace operation, I will do the same. Something to consider: you may not want to allow custom functions on an API (could send malicious Python code).
 
 ### English language syntax
@@ -157,13 +157,12 @@ pattern2 = """
     """
 
 ## Highlights of Progress for evaluations:
-
-Note that it was decided that we will not focus on the optional syntax at this time and instead focus on testing and functionality. 
  
+- Tree matcher now allows for exact matching of Newick trees. Note that this is not an option in the previous two re-pattern programs (TPMS and PhyloPattern).
 
--I added several unittest for Name, distance, support, species, children, and lineage functions. 
+- I added unittests for Name, distance, support, species, children, and lineage functions. The tests are currently implemented for True/False cases but will be separated and updated to test single components and only return true if exact nodes are matched.
 
-- Unittest Results show that when almost 27k trees were searched for lineage patterns, it took an average of 11 seconds to per 1,000 trees on a 3GHz Intel I7 with 32GB of RAM and a SATA 3 Solid State Drive running Ubuntu Linux. This same test took approximately 56 seconds on my MacBook Pro (13-inch, Mid 2010) with 2.4 GHz Intel Core 2 Duo processor and 4 GB RAM and 5400 RPM Hard disk. This will be optimized using a Node2content dictionary and retested.
+- Unittest Results show that when almost 27k trees were searched for lineage patterns, it took an average of 11 seconds to per 1,000 trees on a 3GHz Intel I7 with 32GB of RAM and a SATA 3 Solid State Drive running Ubuntu Linux. This same test took approximately 56 seconds per 1,000 trees on my MacBook Pro (13-inch, Mid 2010) with 2.4 GHz Intel Core 2 Duo processor and 4 GB RAM and 5400 RPM Hard disk. The search is expected to be further optimized when we begin using a Node2content dictionary within the next week.
 
 - we are currently implementing command line capabilities. 
 
