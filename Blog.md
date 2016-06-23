@@ -156,11 +156,13 @@ pattern2 = """
     ;
     """
 
-## Highlights of Progress for evaluations:
- 
+## Highlights of Progress for Midterm evaluations:
+
+- Tree matcher has been shown to successfully search for Newick based patterns involving node name, distance, support, species, children, and lineage.
+
 - Tree matcher now allows for exact matching of Newick trees. Note that this is not an option in the previous two re-pattern programs (TPMS and PhyloPattern).
 
-- I added unittests for Name, distance, support, species, children, and lineage functions. The tests are currently implemented for True/False cases but will be separated and updated to test single components and only return true if exact nodes are matched.
+- Tree matcher has unittests for Name, distance, support, species, children, and lineage functions. The tests are currently implemented for True/False cases but will be separated and updated to test single components and only return true if exact nodes are matched.
 
 - Unittest Results show that when almost 27k trees were searched for lineage patterns, it took an average of 11 seconds to per 1,000 trees on a 3GHz Intel I7 with 32GB of RAM and a SATA 3 Solid State Drive running Ubuntu Linux. This same test took approximately 56 seconds per 1,000 trees on my MacBook Pro (13-inch, Mid 2010) with 2.4 GHz Intel Core 2 Duo processor and 4 GB RAM and 5400 RPM Hard disk. The search is expected to be further optimized when we begin using a Node2content dictionary within the next week.
 
