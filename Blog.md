@@ -161,15 +161,15 @@ pattern2 = """
 Note that it was decided that we will not focus on the optional syntax at this time and instead focus on testing and functionality. 
  
 
--I added several unittest for Name, distance, support, species, children, and lineage functions. Results show that when almost 27k trees were searched for lineage patterns, it took an average of 11 seconds to per 1,000 trees on a 3GHz Intel I7 with 32GB of RAM and a SATA 3 Solid State Drive running Ubuntu Linux. This same test took approximately 56 seconds on my MacBook Pro (13-inch, Mid 2010) with 2.4 GHz Intel Core 2 Duo processor and 4 GB RAM and 5400 RPM Hard disk.
+-I added several unittest for Name, distance, support, species, children, and lineage functions. 
 
+- Unittest Results show that when almost 27k trees were searched for lineage patterns, it took an average of 11 seconds to per 1,000 trees on a 3GHz Intel I7 with 32GB of RAM and a SATA 3 Solid State Drive running Ubuntu Linux. This same test took approximately 56 seconds on my MacBook Pro (13-inch, Mid 2010) with 2.4 GHz Intel Core 2 Duo processor and 4 GB RAM and 5400 RPM Hard disk. This will be optimized using a Node2content dictionary and retested.
 
-
-
+- we are currently implementing command line capabilities. 
 
 
 ####June 15th - June 23rd
-Previous engagement. Gone for evolution Conference (driving and attending)
+Previous engagement, gone for evolution Conference (driving and attending). Mentor Evaluations.
 
 #### June 26th: Week 9
 
