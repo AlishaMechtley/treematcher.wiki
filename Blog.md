@@ -130,7 +130,7 @@ It was decided that we will focus on Newick format and we will add a YAML parser
 -Created list of tuples to replace keywords with python code. 
 The parser currently replaces inner strings (e.g., node names) containing syntax keywords. This is handled in the quoted_node_names parser by creating temporary variable during the replace operation, I will do the same. Something to consider: you may not want to allow custom functions on an API (could send malicious Python code).
 
--Worked on syntax
+### English language syntax
 
 Constraints like ' "human" in @.children ' work if I include @.children in the syntax and replace it with [node.name for node in __target.children]. This will allow more consistent behavior, which is what you’d expect in a query language. Whether you are searching in @.children, @.species, @.leaves, or @.descendants it will all behave in the same way. This will only possibly become an issue when people try to write their own custom functions and don’t see the normal behavior. 
 How to handle the word "is". The " is " was replaced with "==" in the following examples. Although it intuitively seems that it should be used this way,  it's not it may not behave properly if someone tries to use it as a Python “is” statement. Users may use "is" intuitively in other places  (e.g., comparison statements like "is greater than", "is less than") and I have accounted for those few instances but we may decide to ignore "is" all together. 
