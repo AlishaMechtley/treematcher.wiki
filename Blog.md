@@ -164,9 +164,9 @@ pattern2 = """
 
 - Tree matcher has unittests for Name, distance, support, species, children, and lineage functions. The tests are currently implemented for True/False cases where tests for "True" have been replaced with the node name that should return true. I will update this to test single components separately.
 
-- Unittest results show that when almost 27k trees were searched for lineage patterns, it took an average of 11 seconds to per 1,000 trees on a 3GHz Intel I7 with 32GB of RAM and a SATA 3 Solid State Drive running Ubuntu Linux. This same test took approximately 56 seconds per 1,000 trees on my MacBook Pro (13-inch, Mid 2010) with 2.4 GHz Intel Core 2 Duo processor and 4 GB RAM and 5400 RPM Hard disk. The search is expected to be further optimized when we begin using a Node2content dictionary within the next week.
+- Unittest results show that when almost 27k trees were searched for lineage patterns, it took an average of 11 seconds to per 1,000 trees on a 3GHz Intel I7 with 32GB of RAM and a SATA 3 Solid State Drive running Ubuntu Linux. This same test took approximately 56 seconds per 1,000 trees on my MacBook Pro (13-inch, Mid 2010) with 2.4 GHz Intel Core 2 Duo processor and 4 GB RAM and 5400 RPM Hard disk. The search is expected to be further optimized as we begin using a Node2content dictionary within the next week.
 
-- we are currently implementing command line capabilities. 
+- I am currently implementing command line capabilities. 
 
 
 ####June 15th - June 23rd
