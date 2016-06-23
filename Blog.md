@@ -170,5 +170,5 @@ Results show that when 26, lineage patterns take an average of 11 seconds to per
 ####June 15th - June 23rd
 Previous engagement. Gone for evolution Conference (driving and attending)
 
-#### June 15th: Week 9
+#### June 26th: Week 9
 
