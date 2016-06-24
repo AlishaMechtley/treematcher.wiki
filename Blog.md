@@ -166,9 +166,7 @@ pattern2 = """
 
 - Approximately 27k trees were searched for lineage patterns at an average 11 seconds to per 1,000 trees on a 3GHz Intel I7 with 32GB of RAM and a SATA 3 Solid State Drive running Ubuntu Linux. This same test took approximately 56 seconds per 1,000 trees on a MacBook Pro (13-inch, Mid 2010) with 2.4 GHz Intel Core 2 Duo processor and 4 GB RAM and 5400 RPM Hard disk. 
 
-- Optimized the .children and .leaves node searches by creating a dictionary.
-
-- I am currently implementing command line capabilities. 
+- I am currently implementing command line capabilities and optimizing searches by creating cache functions for common operations.
 
 
 ####June 15th - June 23rd
