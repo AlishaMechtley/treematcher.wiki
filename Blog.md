@@ -157,7 +157,7 @@ pattern2 = """
     """
 
 Note that the above examples required the following dictionary which has been removed. It can be added back later as an optional syntax and I am writing this here as a reminder of how it works in case we want to pursue this option again later.
-
+ ```
 ("is greater than", ">"),
 ("greater than", ">"),
 (" or equal to", "="),
@@ -168,7 +168,7 @@ Note that the above examples required the following dictionary which has been re
 ("Leaves", "[node.name for node in __target.get_leaves()]"),
 ("Species", "__target.species"),
 (" is ", " == "),
-
+ ```
 ## Highlights of Progress for Midterm evaluations:
 
 - Tree matcher has been shown to successfully search for Newick based patterns involving node name, distance, support, species, children, and lineage.
