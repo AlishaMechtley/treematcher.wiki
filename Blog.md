@@ -137,7 +137,7 @@ How to handle the word "is". The " is " was replaced with "==" in the following 
 For every @.something I am including in the syntax, I include a version without @ by capitalizing the first letter of Something and using the full word if it is abbreviated (e.g., @.dist is Distance). I am checking ete3 variables and methods for conflicts and so far there have not been any. I can use regular expressions to resolve any conflicts as they arise. I also included a few common symbols in word form to make the queries more readable. The following two queries currently produce the same results. We can make this second style optional if it becomes too complicated. 
 
 Examples
-The following two patterns are equivalent and are parsed correctly by treematcher.
+The following two patterns are equivalent and were parsed correctly by treematcher.
 
 pattern1 = """
 
@@ -155,6 +155,18 @@ pattern2 = """
     ' "Pan_troglodytes_1" in Leaves or "Homo_sapiens_1" in Children '
     ;
     """
+
+Note that the above examples require the following dictionary which has been removed. It can be added back later as an optional syntax and I am writing this here as a reminder of how it works in case we want to pursue this option again later.
+("is greater than", ">"),
+ +        ("greater than", ">"),
+ +        (" or equal to", "="),
+ +        ("is less than", "<"),
+ +        ("less than", "<"),
+ +        ("Children", "[n.name for n in __target.children]"),
+ +        ("Distance", "__target.dist"),
+ +        ("Leaves", "[node.name for node in __target.get_leaves()]"),
+ +        ("Species", "__target.species"),
+ +        (" is ", " == "),
 
 ## Highlights of Progress for Midterm evaluations:
 
