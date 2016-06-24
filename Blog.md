@@ -125,7 +125,7 @@ It was decided that we will focus on Newick format and we will add a YAML parser
 
 - Submitted a pull request to that branch to remove the quotes. (It currently includes the quotes in the node name which I’m 99% sure is never the behavior we want.)
 
--Added a function to parse constraints. 
+- Added a function to parse constraints. 
 
 - Created list of tuples to replace keywords with python code. 
 The parser currently replaces inner strings (e.g., node names) containing syntax keywords. This is handled in the quoted_node_names parser by creating temporary variable during the replace operation, I will do the same. Something to consider: you may not want to allow custom functions on an API (could send malicious Python code).
