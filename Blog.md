@@ -88,7 +88,7 @@ Week 3, May 23-28 (project starts)
 Progress
 The first week I focused on seeing what the program can currently do and extending those capabilities. The second week I stated adding attributes and an annotation function. 
 
-## Permute the target rather than the pattern (handles unspecified sibling nodes)
+#### Permute the target rather than the pattern (handles unspecified sibling nodes)
 
 Example:
 - tree1 = Tree("((kk,(1,2,3)bye)y:1, NODE);", format=1) 
