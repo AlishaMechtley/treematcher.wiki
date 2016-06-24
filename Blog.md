@@ -33,9 +33,9 @@
    ``` (//A,(!//B,!//C)) ```
 
 ###Notes:
-   In each of the examples above, Newick trees can not be used directly in queries. To be fair, it would be possible to manipulate Newick trees to become TPMS queries, so such searches are still feasible but require preprocessing. The current prototype implementation of treematcher uses a python-like syntax based on newick structure, which allows for trees to be searched directly. 
+   In each of the examples above, Newick trees can not be used directly in queries. To be fair, it would be possible to manipulate Newick trees to become TPMS queries, so such searches are still feasible but require preprocessing. The current prototype implementation of treematcher uses a python-like syntax based on newick structure, which will easily allow for trees to be searched directly when I begin coding. 
 
-   Suggested syntax for the same query above using ETE treematcher:  
+   Suggested syntax for the same query above using ETE treematcher, written in standard Newick format:  
    ``` (A,(B,C)) ```  
 
 
