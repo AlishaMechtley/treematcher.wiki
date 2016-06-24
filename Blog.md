@@ -179,11 +179,9 @@ Note that the above examples required the following dictionary which has been re
 
 - Approximately 27k trees were searched for lineage patterns at an average 11 seconds to per 1,000 trees on a 3GHz Intel I7 with 32GB of RAM and a SATA 3 Solid State Drive running Ubuntu Linux. This same test took approximately 56 seconds per 1,000 trees on a MacBook Pro (13-inch, Mid 2010) with 2.4 GHz Intel Core 2 Duo processor and 4 GB RAM and 5400 RPM Hard disk. 
 
-- I am currently implementing command line capabilities and optimizing searches by creating cache functions for common operations and checking for python 2/3 compatibility.
-
-
 ####June 15th - June 23rd
 Previous engagement, gone for evolution Conference (driving and attending). Mentor Evaluations.
 
-#### June 26th: Week 9
-
+#### June 24th: Weeks 9&10
+- Implemented command line capabilities
+- optimizing searches by creating cache functions for common operations and checking current code for python 2/3 compatibility.
