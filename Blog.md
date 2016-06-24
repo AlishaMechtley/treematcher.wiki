@@ -156,17 +156,18 @@ pattern2 = """
     ;
     """
 
-Note that the above examples require the following dictionary which has been removed. It can be added back later as an optional syntax and I am writing this here as a reminder of how it works in case we want to pursue this option again later.
+Note that the above examples required the following dictionary which has been removed. It can be added back later as an optional syntax and I am writing this here as a reminder of how it works in case we want to pursue this option again later.
+
 ("is greater than", ">"),
- +        ("greater than", ">"),
- +        (" or equal to", "="),
- +        ("is less than", "<"),
- +        ("less than", "<"),
- +        ("Children", "[n.name for n in __target.children]"),
- +        ("Distance", "__target.dist"),
- +        ("Leaves", "[node.name for node in __target.get_leaves()]"),
- +        ("Species", "__target.species"),
- +        (" is ", " == "),
+("greater than", ">"),
+(" or equal to", "="),
+("is less than", "<"),
+("less than", "<"),
+("Children", "[n.name for n in __target.children]"),
+("Distance", "__target.dist"),
+("Leaves", "[node.name for node in __target.get_leaves()]"),
+("Species", "__target.species"),
+(" is ", " == "),
 
 ## Highlights of Progress for Midterm evaluations:
 
