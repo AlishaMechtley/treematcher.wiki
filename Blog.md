@@ -84,7 +84,7 @@ Week 3, May 23-28 (project starts)
 
 
 
-####May 20th - June 4th: Weeks 5 & 6
+####May 20th - June 2nd: Weeks 5 & 6
 Progress
 The first week I focused on seeing what the program can currently do and extending those capabilities. The second week I stated adding attributes and an annotation function. 
 
@@ -119,7 +119,7 @@ Note that if you want to force “bye” to have a sibling, you can still use th
 
 It was decided that we will focus on Newick format and we will add a YAML parser once the Newick implementation is complete.
 
-####June 5th - June 15th: Weeks 6 & 7
+####June 3rd - June 16th: Weeks 6 & 7
 
 - Switched to branch of ETE using node names. 
 
@@ -179,9 +179,14 @@ Note that the above examples required the following dictionary which has been re
 
 - Approximately 27k trees were searched for lineage patterns at an average 11 seconds to per 1,000 trees on a 3GHz Intel I7 with 32GB of RAM and a SATA 3 Solid State Drive running Ubuntu Linux. This same test took approximately 56 seconds per 1,000 trees on a MacBook Pro (13-inch, Mid 2010) with 2.4 GHz Intel Core 2 Duo processor and 4 GB RAM and 5400 RPM Hard disk. 
 
-####June 15th - June 23rd
-Previous engagement, gone for evolution Conference (driving and attending). Mentor Evaluations.
-
-#### June 24th: Weeks 9&10
+####June 17th - June 30t
+Previous engagement, gone for one week for Evolution Conference (driving and attending). Mentor Evaluations.
 - Implemented command line capabilities
 - optimizing searches by creating cache functions for common operations and checking current code for python 2/3 compatibility.
+
+####July 1st - July 14th
+- removed custom pattern syntax (i.e. "is greater than")
+- improved unittest insertions to include specific node names where match occurs
+
+####July 15th - July 28th
+
