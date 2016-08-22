@@ -192,7 +192,7 @@ Previous engagement, gone for one week for Evolution Conference (driving and att
 Improve Unittiests, documentation, and add a tutorial in the ReadMe
 
 #### July 29th- August 11th
-Worked on fixing bugs. Cache vs no cache had a discrepancy. Updated Unittests. Began working on a Biological Example.
+Worked on fixing bugs. Cache vs no cache had a discrepancy. Updated Unittests. Began working on a Biological Example. Began implementation of a relaxed match (i.e., a way to match 0 or more nodes using the * syntax).
 
 #### August 11th - 23rd:
-Completed biological example. Finished command line tool. Began implementation of a way to match 0 or more nodes using the * syntax. Submitted final work. 
+Completed biological example. Finished command line tool. Submitted final work. 
