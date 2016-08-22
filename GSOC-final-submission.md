@@ -16,8 +16,13 @@ A cache option to increase the speed of searching really large trees with thousa
 ### Better syntax
 The original search engine required that all sibling nodes be specified and matched explicitly. By permuting the target trees rather than the pattern, I allowed the pattern to not have to explicitly label every sibling node. I also created a smart_lineage function which demonstrates how to evaluate constraints using ast where you can pull out the parts of a constraint and evaluate them differently. The example shows how you can use a name (e.g., Homo Sapiens) instead of a taxid with @.lineage making it appear like the program "knows" what you are trying to do instead of throwing an error for incorrect usage. Finally, I began working on a way to match zero or more nodes in patters (as the * is used in regular expressions) which currently works for linear patterns and will be expanded to more complex patterns.
 
+### Documentation and Unittests
+I created several unittests, documented the code and a readme file, and created a biological example. 
+
+A more detailed description of the work that was done can be found in my blog: https://github.com/AlishaMechtley/treematcher/wiki/Blog
+
 ## What code got merged, what code didn't get merged
-I began working on my own GitHub page and doing a pull request whenever I made significant progress. 
+I began working on my own GitHub page and did a pull request whenever I made significant progress. 
 https://github.com/AlishaMechtley/treematcher
 
 Eventually, I started pushing directly to the main repository.
@@ -30,3 +35,4 @@ Perhaps this can be a possibility for the next GSoC.
 
 ### The optional Visualization tool was not implemented.
 However, I do have a plan to implement one in the coming weeks.
+
