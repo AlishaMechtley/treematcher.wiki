@@ -8,10 +8,10 @@ François Serra, serra.francois@gmail.com
 ## A short description of what work was done
 
 ### A command line tool
-A command line tool was created. It has several options for output (image rendering, newick format, or return the first node that matches.
+A command line tool was created. It has an additional option for input (multiple patterns can be read from a file) and several options for output (e.g., image rendering, Newick format, or return the first node that matches).
 
 ### Improvements to the search engine
-A cache option to increase the speed of searching really large trees with thousands of leaves. A leaf-only parameter and modified caching algorithm to include an all__node_cache greatly expands the types attributes that can be cached. 
+A cache option to increase the speed of searching really large trees with thousands of leaves. A leaf-only parameter and modified caching algorithm to include cacheing all nodes greatly expands the types attributes that can be cached. 
 
 ### Better syntax
 The original search engine required that all sibling nodes be specified and matched explicitly. By permuting the target trees rather than the pattern, I allowed the pattern to not have to explicitly label every sibling node. I also created a smart_lineage function which demonstrates how to evaluate constraints using ast where you can pull out the parts of a constraint and evaluate them differently. The example shows how you can use a name (e.g., Homo Sapiens) instead of a taxid with @.lineage making it appear like the program "knows" what you are trying to do instead of throwing an error for incorrect usage. Finally, I began working on a way to match zero or more nodes in patters (as the * is used in regular expressions) which currently works for linear patterns and will be expanded to more complex patterns.
