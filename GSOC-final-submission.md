@@ -1,9 +1,9 @@
 # Tree searching using regular-expression-like queries
-Organization: Open Bioinformatics Foundation
-Project description: http://obf.github.io/GSoC/ideas/#ete-toolkit
-Mentors: Jaime Huerta-Cepas, jaime.huerta@crg.es 
-Renato Alves, renato.alves@embl.de
- François Serra, serra.francois@gmail.com
+-Organization: Open Bioinformatics Foundation  
+-Project description: http://obf.github.io/GSoC/ideas/#ete-toolkit  
+-Mentors: Jaime Huerta-Cepas, jaime.huerta@crg.es   
+Renato Alves, renato.alves@embl.de  
+François Serra, serra.francois@gmail.com  
 
 ## A short description of what work was done
 Here is a list that I have written for the summary of my work in the wiki blog. I have provided it here to help with the discussion and your evaluation. I tried to focus on what has already been done and what I currently making progress on. I may think of more things tomorrow but this is a place to start.
