@@ -179,20 +179,20 @@ Note that the above examples required the following dictionary which has been re
 
 - Approximately 27k trees were searched for lineage patterns at an average 11 seconds to per 1,000 trees on a 3GHz Intel I7 with 32GB of RAM and a SATA 3 Solid State Drive running Ubuntu Linux. This same test took approximately 56 seconds per 1,000 trees on a MacBook Pro (13-inch, Mid 2010) with 2.4 GHz Intel Core 2 Duo processor and 4 GB RAM and 5400 RPM Hard disk. 
 
-####June 17th - June 30t
+#### June 17th - June 30th
 Previous engagement, gone for one week for Evolution Conference (driving and attending). Mentor Evaluations.
 - Implemented command line capabilities
 - optimizing searches by creating cache functions for common operations and checking current code for python 2/3 compatibility.
 
-####July 1st - July 14th
+#### July 1st - July 14th
 - removed custom pattern syntax (i.e. "is greater than")
 - improved unittest insertions to include specific node names where match occurs
 
-####July 15th - July 28th
+#### July 15th - July 28th
 Improve Unittiests, documentation, and add a tutorial in the ReadMe
 
-July 29th- August 11th
+#### July 29th- August 11th
 Worked on fixing bugs. Cache vs no cache had a discrepancy. Updated Unittests. Began working on a Biological Example.
 
-August 11th - 23rd:
+#### August 11th - 23rd:
 Completed biological example. Finished command line tool. Began implementation of a way to match 0 or more nodes using the * syntax. Submitted final work. 
