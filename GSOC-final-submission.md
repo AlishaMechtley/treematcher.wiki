@@ -28,7 +28,7 @@ https://github.com/AlishaMechtley/treematcher
 Eventually, I started pushing directly to the main repository.
 https://github.com/etetoolkit/treematcher
 
-Most everything was merged except for two cases where I forced a push and lost the contribution of my mentors. Once I learned to merge code with conflicts ( go through it line by line and accept what you want to keep), everything was properly merged after that. 
+Most everything was merged except for two cases where I forced a push and lost the contribution of my mentors. Once I learned to merge code with conflicts (i.e., go through line by line and accept what you want to keep), everything was properly merged after that. 
 
 ## What's left to do.
 
