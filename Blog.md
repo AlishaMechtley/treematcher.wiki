@@ -189,4 +189,10 @@ Previous engagement, gone for one week for Evolution Conference (driving and att
 - improved unittest insertions to include specific node names where match occurs
 
 ####July 15th - July 28th
+Improve Unittiests, documentation, and add a tutorial in the ReadMe
 
+July 29th- August 11th
+Worked on fixing bugs. Cache vs no cache had a discrepancy. Updated Unittests. Began working on a Biological Example.
+
+August 11th - 23rd:
+Completed biological example. Finished command line tool. Began implementation of a way to match 0 or more nodes using the * syntax. Submitted final work. 
