@@ -17,7 +17,7 @@ A cache option to increase the speed of searching really large trees with thousa
 The original search engine required that all sibling nodes be specified and matched explicitly. By permuting the target trees rather than the pattern, I allowed the pattern to not have to explicitly label every sibling node. I also created a smart_lineage function which demonstrates how to evaluate constraints using ast where you can pull out the parts of a constraint and evaluate them differently. The example shows how you can use a name (e.g., Homo Sapiens) instead of a taxid with @.lineage making it appear like the program "knows" what you are trying to do instead of throwing an error for incorrect usage. Finally, I began working on a way to match zero or more nodes in patters (as the * is used in regular expressions) which currently works for linear patterns and will be expanded to more complex patterns.
 
 ### Documentation and Unittests
-I created several unittests. I documented the code and the ReadMe file. I also created a biological example. 
+I created the unittests. I documented the code and the ReadMe file. I also created a biological example. 
 
 A more detailed description of the work that was done can be found in my blog: https://github.com/AlishaMechtley/treematcher/wiki/Blog
 
@@ -28,7 +28,7 @@ https://github.com/AlishaMechtley/treematcher
 Eventually, I started pushing directly to the main repository.
 https://github.com/etetoolkit/treematcher
 
-Most everything was merged except for two cases where I forced a push and lost the contribution of my mentors. Once I learned to merge code with conflicts (i.e., go through line by line and accept what you want to keep), everything was properly merged after that. 
+Most everything was merged except for two cases where I forced a push and lost the contribution of my mentors. Once I learned how to merge code with conflicts (i.e., go through line by line and accept what you want to keep), everything was properly merged after that. 
 
 ## What's left to do.
 
