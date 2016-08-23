@@ -196,3 +196,10 @@ Worked on fixing bugs. Cache vs no cache had a discrepancy. Updated Unittests. B
 
 #### August 11th - 23rd:
 Completed biological example. Finished command line tool. Submitted final work. 
+
+#### My Contributions:
+To see my contributions to the code, click and drag any "dot" with my name on it in the network image here:
+before July 21st: https://github.com/AlishaMechtley/treematcher/network
+After July 21st: https://github.com/etetoolkit/treematcher/network
+At this point most of the commits are mine.
+
