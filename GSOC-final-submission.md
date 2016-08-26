@@ -1,7 +1,7 @@
 # Tree searching using regular-expression-like queries
 -Organization: Open Bioinformatics Foundation  
 -Project description: http://obf.github.io/GSoC/ideas/#ete-toolkit  
--Mentors: Jaime Huerta-Cepas, jaime.huerta@crg.es   
+-Mentors: Jaime Huerta-Cepas, jhcepas@gmail.com  
 Renato Alves, renato.alves@embl.de  
 François Serra, serra.francois@gmail.com  
 
